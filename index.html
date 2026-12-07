@@ -152,6 +152,8 @@ function tgInit(){
   const w = window.Telegram && Telegram.WebApp; if (!w || !w.initData) return;
   document.documentElement.classList.add('tg');
   try{ w.ready(); w.expand(); w.setHeaderColor('#141d45'); w.setBackgroundColor('#fbf8f1'); if (w.disableVerticalSwipes) w.disableVerticalSwipes(); }catch(e){}
+  const sp = (w.initDataUnsafe && w.initDataUnsafe.start_param || '').match(/^q(\d{1,3})$/);
+  if (sp) { const go2 = () => window.go ? go(+sp[1]) : setTimeout(go2, 50); go2(); }
 }
 </script>
 <script src="https://telegram.org/js/telegram-web-app.js" async onload="tgInit()"></script>
