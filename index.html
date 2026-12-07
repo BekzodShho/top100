@@ -348,7 +348,7 @@ function go(n){
   history.replaceState(null,'','#q'+n);
 }
 function copyLink(n){
-  const url = location.href.split('#')[0] + '#q' + n;
+  const url = 'https://t.me/MV_huquqiy_maslahat_bot/top100?startapp=q' + n;
   const done = () => toast('Havola nusxalandi: ' + n + '-savol');
   if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else done();
 }
